@@ -1,0 +1,36 @@
+# Credentials and local authentication state
+.env
+.env.*
+**/.env
+**/.env.*
+.databricks/
+**/.databricks/
+HANDOVER_LOCAL.md
+
+# Local environments and machine metadata
+.venv/
+.ruff_cache/
+.pytest_cache/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Downloaded public source documents and generated corpus artefacts.
+# These are public inputs, not confidential material; they are excluded to
+# keep the portable code snapshot small and to keep source/data licensing
+# separate from the reusable implementation.
+inputs/public_dfe/raw/
+inputs/public_dfe/parsed/
+outputs/
+
+# Common secret/key material if created locally
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+credentials.json
+secrets.json
+*.credentials
+repomix-output.*
+*-snapshot.xml

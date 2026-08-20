@@ -1,0 +1,39 @@
+# Public DfE GraphRAG — main process stages.
+# Deliberately simplified for the README: one top-to-bottom flow only.
+# Render with orthogonal connectors:
+#   D2_LAYOUT=elk d2 docs/architecture/graph_kb_demo.d2 docs/architecture/graph_kb_demo.svg
+
+direction: down
+style.fill: "#0f141a"
+
+classes: {
+  stage: {
+    shape: rectangle
+    style: {
+      fill: "#1b2a38"
+      stroke: "#62b7e8"
+      stroke-width: 3
+      border-radius: 14
+      shadow: true
+      font-color: "#f4f8fb"
+      bold: true
+    }
+  }
+}
+
+sources: "1 · sources\nPDF · DOC · DOCX · ODT · RTF" { class: stage; style.stroke: "#80cfff" }
+parse: "2 · ingest + parse\ntriage → Docling → parsed Markdown" { class: stage; style.stroke: "#4fb3ff" }
+chunk: "3 · chunk + enrich\nstructure-aware chunks → manifest + metadata" { class: stage; style.stroke: "#5bd6c0" }
+embed: "4 · embed + vector store\nDatabricks GTE → Chroma" { class: stage; style.stroke: "#71e0a1" }
+graph: "5 · graph construction\ntyped graph → document projection" { class: stage; style.stroke: "#b8d3e5" }
+communities: "6 · communities\nweighted Louvain → reviewable labels" { class: stage; style.stroke: "#b8a0ff" }
+retrieve: "7 · retrieval + evaluation\nChroma + BM25 → community-aware references" { class: stage; style.stroke: "#ff9fbc" }
+publish: "8 · publish + serve\nObsidian · HTML · direct queries · README" { class: stage; style.stroke: "#6ed7ed" }
+
+sources -> parse: "" { style.stroke: "#80cfff"; style.stroke-width: 3 }
+parse -> chunk: "" { style.stroke: "#4fb3ff"; style.stroke-width: 3 }
+chunk -> embed: "" { style.stroke: "#5bd6c0"; style.stroke-width: 3 }
+embed -> graph: "" { style.stroke: "#71e0a1"; style.stroke-width: 3 }
+graph -> communities: "" { style.stroke: "#b8a0ff"; style.stroke-width: 3 }
+communities -> retrieve: "" { style.stroke: "#ff9fbc"; style.stroke-width: 3 }
+retrieve -> publish: "" { style.stroke: "#6ed7ed"; style.stroke-width: 3 }

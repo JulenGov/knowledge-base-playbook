@@ -1,0 +1,31 @@
+[project]
+name = "graph-kb-demo"
+version = "0.1.0"
+description = "Public DfE GraphRAG demonstrator with Docling ingestion and Databricks embeddings."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+dependencies = [
+    "chromadb>=1.5.9",
+    "rank-bm25>=0.2.2",
+    "sentence-transformers>=5.5.1",
+    "docling>=2.0",
+    "odfdo>=3.17.4",
+    "easyocr>=1.7.2",
+    "pydantic>=2.8.0",
+    "databricks-sdk>=0.59.0",
+    "networkx>=3.3",
+    "numpy>=2.0.0",
+]
+
+[project.optional-dependencies]
+gpu = [
+    "torch",
+]
+
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/graph_kb_demo"]
